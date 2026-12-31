@@ -1,33 +1,98 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> <script> const supabaseUrl = 'https://jrvdhmnuwcmvwnwqbqie.supabase.co'; const supabaseKey = 'sb_publishable_i1mLvTh1tJG-H14mZWjP2w_sahflpaz'; const supabase = supabase.createClient(supabaseUrl, supabaseKey); </script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GymFit Pro</title>
+    <meta charset="UTF-8">
+    <title>GymFit Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        header { border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        nav a { margin-right: 15px; text-decoration: none; color: blue; }
+        section { margin-top: 20px; }
+        form { margin-top: 10px; }
+        input { display: block; margin-bottom: 10px; padding: 8px; width: 250px; }
+        button { padding: 8px 15px; }
+        .member-item { border: 1px solid #eee; padding: 10px; margin-bottom: 5px; }
+    </style>
 </head>
 <body>
-<header>
-<h1>GymFit Pro</h1>
-<nav>
-<a href="#dashboard">Dashboard</a>
-<a href="#members">Members</a>
-<a href="#reminders">Reminders</a>
-</nav>
-</header>
-<main>
-<section id="dashboard">
-<h2>Overview</h2>
-<p>Welcome to your gym management system.</p>
-</section>
-<section id="members">
-<h2>Member List</h2>
-<p>Manage active and expired memberships.</p>
-</section>
-<section id="reminders">
-<h2>Reminders</h2>
-<p>Upcoming renewals and alerts.</p>
-</section>
-</main>
+    <header>
+        <h1>GymFit Pro</h1>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#members">Members</a>
+            <a href="#reminders">Reminders</a>
+        </nav>
+    </header>
+    <main>
+        <section id="dashboard">
+            <h2>Overview</h2>
+            <p>Welcome to your gym management system.</p>
+        </section>
+        <section id="members">
+            <h2>Members</h2>
+            <h3>Add Member</h3>
+            <form id="memberForm">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="tel" id="phone" placeholder="Phone" required>
+                <input type="text" id="plan" placeholder="Membership Plan" required>
+                <input type="date" id="startDate" required>
+                <button type="submit">Save Member</button>
+            </form>
+            <h3>Member List</h3>
+            <div id="memberList">Loading...</div>
+        </section>
+        <section id="reminders">
+            <h2>Reminders</h2>
+            <p>Upcoming renewals and alerts.</p>
+        </section>
+    </main>
+    <script>
+        const supabaseUrl = 'https://jrvdhmnuwcmvwnwqbqie.supabase.co';
+        const supabaseKey = 'sb_publishable_i1mLvTh1tJG-H14mZWjP2w_sahflpaz';
+        const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        async function fetchMembers() {
+            const { data, error } = await supabase.from('members').select('*');
+            const listDiv = document.getElementById('memberList');
+            if (error) {
+                listDiv.innerHTML = 'Error loading members: ' + error.message;
+                return;
+            }
+            if (data.length === 0) {
+                listDiv.innerHTML = 'No members found.';
+                return;
+            }
+            listDiv.innerHTML = data.map(m => `
+                <div class="member-item">
+                    <strong>${m.name}</strong> - ${m.plan} (${m.phone})<br>
+                    <small>Start Date: ${m.start_date}</small>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('memberForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const plan = document.getElementById('plan').value;
+            const startDate = document.getElementById('startDate').value;
+
+            const { error } = await supabase.from('members').insert([
+                { name, phone, membership_plan: plan, start_date: startDate }
+            ]);
+
+            if (error) {
+                alert('Error adding member: ' + error.message);
+            } else {
+                alert('Member added!');
+                document.getElementById('memberForm').reset();
+                fetchMembers();
+            }
+        });
+
+        fetchMembers();
+    </script>
 </body>
 </html>
+
