@@ -403,9 +403,21 @@
     memberForm.addEventListener('submit', async e => {
       e.preventDefault();
       saveMemberBtn.disabled = true; saveMemberBtn.textContent = 'Saving...';
-      const membership_plan = `${fPlan.value} Month${fPlan.value > 1 ? 's' : ''}`;
-      const payload = { name: fName.value.trim(), phone: fPhone.value.trim(), membership_plan, start_date: fStartDate.value };
-      const { error } = fId.value ? await sb.from('members').update(payload).eq('id', fId.value) : await sb.from('members').insert([payload]);
+            const membership_plan = `${fPlan.value} Month${fPlan.value > 1 ? 's' : ''}`;
+      const total_fee = Number(fTotalFee.value) || 0;
+      const paid_amount = Number(fPaidAmount.value) || 0;
+      const expiry_date = expiryOf(fStartDate.value, fPlan.value) || null;
+      const payload = {
+        name: fName.value.trim(),
+        phone: fPhone.value.trim(),
+        membership_plan,
+        start_date: fStartDate.value,
+        expiry_date,
+        total_fee,
+        paid_amount,
+        note: fNote.value.trim() || null
+      };
+      
       saveMemberBtn.disabled = false; saveMemberBtn.textContent = 'Save Member';
       if (error) return alert('Error: ' + error.message);
       closeMemberModal(); fetchMembers();
