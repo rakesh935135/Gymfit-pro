@@ -2,60 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GymFit Pro — Minimal Gym Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>GymFit Pro</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            royal: {
-              DEFAULT: '#1D5CFF',
-              hover: '#154AD6',
-              soft: '#EBF1FF',
-            }
-          }
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] },
+          colors: { royal: { DEFAULT: '#1D5CFF', hover: '#154AD6' } }
         }
       }
     };
   </script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #EEF0F3;
-      color: #0F172A;
-    }
+    body { font-family: Inter, sans-serif; background: #EEF0F3; color: #0F172A; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    .animate-slide-up { animation: slideUp .25s cubic-bezier(.16,1,.3,1) forwards; }
+    .animate-fade-in { animation: fadeIn .2s ease-out forwards; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center sm:py-6">
-
-  <div class="w-full max-w-md bg-white sm:rounded-[36px] sm:shadow-[0_24px_60px_-15px_rgba(15,23,42,0.18)] sm:border sm:border-slate-200/80 min-h-screen sm:min-h-[820px] flex flex-col relative overflow-hidden">
+  <div class="w-full max-w-md bg-white sm:rounded-[36px] sm:shadow-[0_24px_60px_-15px_rgba(15,23,42,.18)] sm:border sm:border-slate-200/80 min-h-screen sm:min-h-[820px] flex flex-col relative overflow-hidden">
 
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-5 pt-5 pb-3">
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <button onclick="editOwnerName()" class="text-left group cursor-pointer">
-            <h1 id="greetingText" class="font-display text-[21px] font-bold tracking-tight text-[#111318] leading-tight truncate group-hover:text-royal transition">
-              Good morning, Rohit
-            </h1>
+            <h1 id="greetingText" class="font-display text-[21px] font-bold tracking-tight text-[#111318] truncate group-hover:text-royal transition">Good morning, Rohit</h1>
           </button>
           <p class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
             <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
@@ -63,23 +45,17 @@
           </p>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
-          <button onclick="switchTab('checkin')" title="Quick Check-in / QR" class="w-10 h-10 rounded-full bg-[#F1F2F4] hover:bg-[#E5E7EB] active:scale-95 text-[#111318] flex items-center justify-center transition cursor-pointer">
+          <button onclick="switchTab('checkin')" title="Quick Check-in" class="w-10 h-10 rounded-full bg-[#F1F2F4] hover:bg-[#E5E7EB] active:scale-95 text-[#111318] flex items-center justify-center transition cursor-pointer">
             <i data-lucide="scan-line" class="w-[18px] h-[18px]"></i>
           </button>
-          <button onclick="openAddModal()" title="Add New Member" class="w-10 h-10 rounded-full bg-royal hover:bg-royal-hover active:scale-95 text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(29,92,255,0.55)] transition cursor-pointer">
+          <button onclick="openAddModal()" title="Add Member" class="w-10 h-10 rounded-full bg-royal hover:bg-royal-hover active:scale-95 text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(29,92,255,.55)] transition cursor-pointer">
             <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
           </button>
         </div>
       </div>
-
       <div class="mt-3.5 relative">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input
-          id="globalSearch"
-          type="text"
-          placeholder="Find a member or lead"
-          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F2F3F5] text-[14px] text-[#111318] placeholder:text-[#8E939E] focus:outline-none focus:ring-2 focus:ring-royal/25 focus:bg-white transition"
-        />
+        <input id="globalSearch" type="text" placeholder="Find a member or lead" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F2F3F5] text-[14px] text-[#111318] placeholder:text-[#8E939E] focus:outline-none focus:ring-2 focus:ring-royal/25 focus:bg-white transition" />
         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -87,15 +63,10 @@
     </header>
 
     <main class="flex-1 overflow-y-auto no-scrollbar px-5 pb-24">
-
       <section id="viewHome" class="space-y-6 animate-fade-in">
-
         <div class="pt-3">
-          <div id="heroTodayCollected" class="font-display text-[44px] font-extrabold tracking-tight text-[#111318] leading-none tabular-nums">
-            ₹0
-          </div>
+          <div id="heroTodayCollected" class="font-display text-[44px] font-extrabold tracking-tight text-[#111318] leading-none tabular-nums">₹0</div>
           <p class="text-[14px] text-[#6B7280] mt-1.5 font-medium">collected today</p>
-
           <div class="grid grid-cols-3 gap-3 mt-6">
             <button onclick="openMembersFiltered('all')" class="text-left group cursor-pointer">
               <div id="statMonth" class="font-display text-[17px] font-bold text-[#111318] tabular-nums group-hover:text-royal transition">₹0</div>
@@ -122,7 +93,7 @@
             <div class="text-right pt-1">
               <p class="text-[12px] font-semibold text-[#111318]">Next rush 6 pm</p>
               <p class="text-[12px] text-[#8E939E] mt-0.5">usually 4 people</p>
-              <button onclick="quickIncrementCheckin()" class="mt-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-royal hover:text-white text-[#111318] text-[11px] font-semibold shadow-xs border border-slate-200/80 transition cursor-pointer active:scale-95">
+              <button onclick="quickIncrementCheckin()" class="mt-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-royal hover:text-white text-[#111318] text-[11px] font-semibold border border-slate-200/80 transition cursor-pointer active:scale-95">
                 <i data-lucide="plus" class="w-3 h-3"></i> Check in
               </button>
             </div>
@@ -131,57 +102,32 @@
           <div class="mt-5">
             <div class="flex items-end justify-between gap-1.5 h-14">
               <div class="flex-1 flex items-end gap-1.5 h-full">
-                <div class="flex-1 h-8 rounded-[7px] bg-[#2D3139]"></div>
-                <div class="flex-1 h-10 rounded-[7px] bg-[#2D3139]"></div>
-                <div class="flex-1 h-9 rounded-[7px] bg-[#2D3139]"></div>
+                <div class="flex-1 h-8 rounded-[7px] bg-[#2D3139]"></div><div class="flex-1 h-10 rounded-[7px] bg-[#2D3139]"></div><div class="flex-1 h-9 rounded-[7px] bg-[#2D3139]"></div>
               </div>
-              <div class="w-6 h-12 rounded-[8px] border-[2px] border-royal bg-white flex items-center justify-center shrink-0 mx-0.5"></div>
+              <div class="w-6 h-12 rounded-[8px] border-2 border-royal bg-white shrink-0 mx-0.5"></div>
               <div class="flex-1 flex items-end gap-1 h-full">
-                <div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
-                <div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
-                <div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
-                <div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
-                <div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
+                <div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div><div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div><div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div><div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div><div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
               </div>
               <div class="flex-1 flex items-end gap-1 h-full ml-1">
-                <div class="flex-1 h-10 rounded-[6px] bg-[#8BAEFF]"></div>
-                <div class="flex-1 h-10 rounded-[6px] bg-[#8BAEFF]"></div>
-                <div class="flex-1 h-10 rounded-[6px] bg-[#8BAEFF]"></div>
-                <div class="flex-1 h-10 rounded-[6px] bg-royal"></div>
-                <div class="flex-1 h-10 rounded-[6px] bg-[#E5E7EB]"></div>
+                <div class="flex-1 h-10 rounded-[6px] bg-[#8BAEFF]"></div><div class="flex-1 h-10 rounded-[6px] bg-[#8BAEFF]"></div><div class="flex-1 h-10 rounded-[6px] bg-[#8BAEFF]"></div><div class="flex-1 h-10 rounded-[6px] bg-royal"></div><div class="flex-1 h-7 rounded-[6px] bg-[#E5E7EB]"></div>
               </div>
             </div>
-
-            <div class="flex items-center justify-between text-[11px] text-[#8E939E] mt-2 font-medium">
-              <span>Morning</span>
-              <span>Afternoon</span>
-              <span>Evening</span>
-            </div>
-
+            <div class="flex justify-between text-[11px] text-[#8E939E] mt-2 font-medium"><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
             <div class="flex items-center gap-3.5 text-[11px] text-[#6B7280] mt-3.5">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#2D3139]"></span> Today
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#8BAEFF]"></span> Usually later
-              </span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#2D3139]"></span> Today</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#8BAEFF]"></span> Usually later</span>
             </div>
-            <p class="text-[12px] text-[#8E939E] mt-2">
-              Ahead of a usual day (about <span id="usualCount">16</span> by now)
-            </p>
+            <p class="text-[12px] text-[#8E939E] mt-2">Ahead of a usual day (about 16 by now)</p>
           </div>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-[16px] font-bold text-[#111318]">Needs you today</h2>
-            <button onclick="openMembersFiltered('due')" id="allTasksBtn" class="text-[13px] font-semibold text-royal hover:underline cursor-pointer">
-              All tasks (0)
-            </button>
+            <button onclick="openMembersFiltered('due')" id="allTasksBtn" class="text-[13px] font-semibold text-royal hover:underline cursor-pointer">All tasks (0)</button>
           </div>
           <div id="needsTodayList" class="space-y-2.5"></div>
         </div>
-
       </section>
 
       <section id="viewMembers" class="hidden space-y-4 pt-2 animate-fade-in">
@@ -189,20 +135,18 @@
           <h2 class="font-display text-[20px] font-bold text-[#111318]">Members</h2>
           <span id="membersCountBadge" class="text-xs font-semibold bg-[#F2F3F5] text-slate-600 px-2.5 py-1 rounded-full">0 total</span>
         </div>
-
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="setMemberFilter('all')" data-mf="all" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#111318] text-white">All</button>
-          <button onclick="setMemberFilter('due')" data-mf="due" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#F2F3F5] text-slate-600">Dues</button>
-          <button onclick="setMemberFilter('expiring')" data-mf="expiring" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#F2F3F5] text-slate-600">Expiring</button>
-          <button onclick="setMemberFilter('expired')" data-mf="expired" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#F2F3F5] text-slate-600">Expired</button>
+          <button onclick="setMemberFilter('all')" data-mf="all" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer bg-[#111318] text-white">All</button>
+          <button onclick="setMemberFilter('due')" data-mf="due" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer bg-[#F2F3F5] text-slate-600">Dues</button>
+          <button onclick="setMemberFilter('expiring')" data-mf="expiring" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer bg-[#F2F3F5] text-slate-600">Expiring</button>
+          <button onclick="setMemberFilter('expired')" data-mf="expired" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer bg-[#F2F3F5] text-slate-600">Expired</button>
         </div>
-
         <div id="fullMembersList" class="space-y-3"></div>
       </section>
 
       <section id="viewCheckin" class="hidden space-y-5 pt-2 animate-fade-in">
         <div class="bg-[#F5F6F8] rounded-[24px] p-5 text-center border border-slate-100">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-royal text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(29,92,255,0.45)]">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-royal text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(29,92,255,.45)]">
             <i data-lucide="user-check" class="w-6 h-6"></i>
           </div>
           <h2 class="font-display text-[20px] font-bold text-[#111318] mt-3">Quick Check-in</h2>
@@ -212,24 +156,19 @@
             <span id="checkinTabCount">0 checked in today</span>
           </div>
         </div>
-
         <div id="checkinMembersList" class="space-y-2.5"></div>
       </section>
-
     </main>
 
     <nav class="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-100 px-6 py-2.5 flex items-center justify-around">
-      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 text-royal font-semibold text-[11px] cursor-pointer px-4 py-1 rounded-xl transition">
-        <i data-lucide="home" class="w-5 h-5"></i>
-        <span>Home</span>
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 text-royal font-semibold text-[11px] cursor-pointer px-4 py-1 rounded-xl">
+        <i data-lucide="home" class="w-5 h-5"></i><span>Home</span>
       </button>
-      <button onclick="switchTab('members')" data-tab="members" class="nav-btn flex flex-col items-center gap-1 text-[#8E939E] font-medium text-[11px] cursor-pointer px-4 py-1 rounded-xl transition">
-        <i data-lucide="users" class="w-5 h-5"></i>
-        <span>Members</span>
+      <button onclick="switchTab('members')" data-tab="members" class="nav-btn flex flex-col items-center gap-1 text-[#8E939E] font-medium text-[11px] cursor-pointer px-4 py-1 rounded-xl">
+        <i data-lucide="users" class="w-5 h-5"></i><span>Members</span>
       </button>
-      <button onclick="switchTab('checkin')" data-tab="checkin" class="nav-btn flex flex-col items-center gap-1 text-[#8E939E] font-medium text-[11px] cursor-pointer px-4 py-1 rounded-xl transition">
-        <i data-lucide="scan-line" class="w-5 h-5"></i>
-        <span>Check-in</span>
+      <button onclick="switchTab('checkin')" data-tab="checkin" class="nav-btn flex flex-col items-center gap-1 text-[#8E939E] font-medium text-[11px] cursor-pointer px-4 py-1 rounded-xl">
+        <i data-lucide="scan-line" class="w-5 h-5"></i><span>Check-in</span>
       </button>
     </nav>
 
@@ -240,74 +179,53 @@
             <h3 id="modalTitle" class="font-display text-[18px] font-bold text-[#111318]">Add Member</h3>
             <p class="text-[12px] text-[#8E939E]">Expiry & dues calculate automatically</p>
           </div>
-          <button onclick="closeMemberModal()" class="w-8 h-8 rounded-full bg-[#F2F3F5] text-slate-600 flex items-center justify-center cursor-pointer hover:bg-slate-200 transition">
+          <button onclick="closeMemberModal()" class="w-8 h-8 rounded-full bg-[#F2F3F5] text-slate-600 flex items-center justify-center cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
-
         <form id="memberForm" class="p-5 space-y-4 overflow-y-auto no-scrollbar">
           <input type="hidden" id="fId" />
-
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
-            <input id="fName" type="text" required placeholder="e.g. Tushar Dubey" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/15 transition" />
+            <input id="fName" type="text" required placeholder="e.g. Tushar Dubey" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/20" />
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Phone Number *</label>
-            <input id="fPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/15 transition" />
+            <input id="fPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/20" />
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">Start Date *</label>
-              <input id="fStartDate" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none transition" />
+              <input id="fStartDate" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">Plan *</label>
-              <select id="fPlan" class="w-full px-3 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none transition">
-                <option value="1">1 Month</option>
-                <option value="3">3 Months</option>
-                <option value="6">6 Months</option>
-                <option value="12">12 Months</option>
+              <select id="fPlan" class="w-full px-3 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none">
+                <option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option>
               </select>
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">Total Fee (₹) *</label>
-              <input id="fTotalFee" type="number" min="0" required placeholder="1500" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none transition" />
+              <input id="fTotalFee" type="number" min="0" required placeholder="1500" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">Paid Amount (₹) *</label>
-              <input id="fPaidAmount" type="number" min="0" required placeholder="1000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none transition" />
+              <input id="fPaidAmount" type="number" min="0" required placeholder="1000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none" />
             </div>
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Note (Optional)</label>
-            <input id="fNote" type="text" placeholder="e.g. Has an offer waiting" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none transition" />
+            <input id="fNote" type="text" placeholder="e.g. Has an offer waiting" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none" />
           </div>
-
           <div class="bg-[#F5F6F8] rounded-2xl p-3.5 flex items-center justify-between text-xs">
-            <div>
-              <span class="text-[#8E939E] block">Expiry Date</span>
-              <span id="previewExpiry" class="font-bold text-[#111318] text-sm mt-0.5 block">—</span>
-            </div>
-            <div class="text-right">
-              <span class="text-[#8E939E] block">Pending Due</span>
-              <span id="previewDue" class="font-bold text-emerald-600 text-sm mt-0.5 block">₹0</span>
-            </div>
+            <div><span class="text-[#8E939E] block">Expiry Date</span><span id="previewExpiry" class="font-bold text-[#111318] text-sm mt-0.5 block">—</span></div>
+            <div class="text-right"><span class="text-[#8E939E] block">Pending Due</span><span id="previewDue" class="font-bold text-emerald-600 text-sm mt-0.5 block">₹0</span></div>
           </div>
-
           <div class="flex items-center gap-2.5 pt-1">
-            <button type="button" id="deleteBtnInModal" onclick="deleteCurrentMember()" class="hidden px-3.5 py-3 rounded-full bg-rose-50 text-rose-600 font-semibold text-sm hover:bg-rose-100 transition cursor-pointer">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-            <button type="submit" id="saveMemberBtn" class="flex-1 py-3 rounded-full bg-royal hover:bg-royal-hover text-white font-semibold text-sm shadow-[0_6px_16px_-4px_rgba(29,92,255,0.45)] transition cursor-pointer active:scale-[0.98]">
-              Save Member
-            </button>
+            <button type="button" id="deleteBtnInModal" onclick="deleteCurrentMember()" class="hidden px-3.5 py-3 rounded-full bg-rose-50 text-rose-600 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <button type="submit" id="saveMemberBtn" class="flex-1 py-3 rounded-full bg-royal hover:bg-royal-hover text-white font-semibold text-sm cursor-pointer">Save Member</button>
           </div>
         </form>
       </div>
@@ -316,395 +234,194 @@
     <div id="ownerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]">
       <div class="bg-white w-full max-w-xs rounded-[24px] p-5 shadow-2xl animate-slide-up">
         <h3 class="font-display text-[17px] font-bold text-[#111318]">Owner Name</h3>
-        <p class="text-xs text-[#8E939E] mt-1">Displayed in your dashboard greeting</p>
-        <input id="ownerNameInput" type="text" placeholder="e.g. Rohit" class="w-full mt-3.5 px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/25" />
+        <input id="ownerNameInput" type="text" class="w-full mt-3.5 px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] text-sm focus:bg-white focus:outline-none" />
         <div class="flex gap-2 mt-4">
-          <button onclick="closeOwnerModal()" class="flex-1 py-2.5 rounded-full bg-[#F2F3F5] text-slate-700 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button onclick="closeOwnerModal()" class="flex-1 py-2.5 rounded-full bg-[#F2F3F5] text-xs font-semibold cursor-pointer">Cancel</button>
           <button onclick="saveOwnerName()" class="flex-1 py-2.5 rounded-full bg-royal text-white text-xs font-semibold cursor-pointer">Save</button>
         </div>
       </div>
     </div>
-
   </div>
 
   <script>
-    const supabaseUrl = 'https://jrvdhmnuwcmvwnwqbqie.supabase.co';
-    const supabaseKey = 'sb_publishable_i1mLvTh1tJG-H14mZWjP2w_sahflpaz';
-    const sb = window.supabase.createClient(supabaseUrl, supabaseKey);
+    const sb = window.supabase.createClient(
+      'https://jrvdhmnuwcmvwnwqbqie.supabase.co',
+      'sb_publishable_i1mLvTh1tJG-H14mZWjP2w_sahflpaz'
+    );
 
-    let members = [];
-    let currentFilter = 'all';
-    let searchQuery = '';
-    let todayCheckins = parseInt(localStorage.getItem('gymfit_checkins_' + getTodayStr()) || '0', 10);
-    let checkedInIds = JSON.parse(localStorage.getItem('gymfit_checkedin_ids_' + getTodayStr()) || '[]');
-    let ownerName = localStorage.getItem('gymfit_owner_name') || 'Rohit';
+    const today = () => new Date().toISOString().slice(0, 10);
+    const inr = n => '₹' + (Number(n) || 0).toLocaleString('en-IN');
+    const monthsOf = p => parseInt(String(p || '1').match(/\d+/)?.[0] || '1', 10);
+    const expiryOf = (start, m) => {
+      if (!start) return '';
+      const d = new Date(start); d.setMonth(d.getMonth() + Number(m || 1));
+      return d.toISOString().slice(0, 10);
+    };
+    const daysLeft = d => d ? Math.ceil((new Date(d).setHours(0,0,0,0) - new Date().setHours(0,0,0,0)) / 864e5) : 999;
 
-    function getTodayStr() {
-      return new Date().toISOString().split('T')[0];
-    }
+    let members = [], filter = 'all', query = '';
+    let checkins = +localStorage.getItem('gf_ci_' + today()) || 0;
+    let checkedIds = JSON.parse(localStorage.getItem('gf_ids_' + today()) || '[]');
+    let owner = localStorage.getItem('gf_owner') || 'Rohit';
 
-    function setGreeting() {
-      const hr = new Date().getHours();
-      const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
-      document.getElementById('greetingText').textContent = `${greet}, ${ownerName}`;
-    }
+    const setSync = (cls, txt) => {
+      document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full ' + cls;
+      document.getElementById('syncLabel').textContent = txt;
+    };
 
-    function setSyncStatus(state, text) {
-      const dot = document.getElementById('syncDot');
-      const label = document.getElementById('syncLabel');
-      dot.className = 'w-1.5 h-1.5 rounded-full ' + (state === 'ok' ? 'bg-emerald-500' : state === 'err' ? 'bg-rose-500' : 'bg-amber-400');
-      label.textContent = text;
-    }
-
-    function formatINR(num) {
-      return '₹' + (Number(num) || 0).toLocaleString('en-IN');
-    }
-
-    function parsePlanMonths(planText) {
-      if (!planText) return 1;
-      const m = String(planText).match(/\d+/);
-      return m ? parseInt(m[0], 10) : 1;
-    }
-
-    function calcExpiry(startDate, months) {
-      if (!startDate) return '';
-      const d = new Date(startDate);
-      d.setMonth(d.getMonth() + Number(months || 1));
-      return d.toISOString().split('T')[0];
-    }
-
-    function daysUntil(dateStr) {
-      if (!dateStr) return 999;
-      const today = new Date(); today.setHours(0,0,0,0);
-      const target = new Date(dateStr); target.setHours(0,0,0,0);
-      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function normalizeMember(row) {
-      const planMonths = parsePlanMonths(row.plan || row.membership_plan);
-      const expiry = row.expiry_date || calcExpiry(row.start_date, planMonths);
-      const totalFee = Number(row.total_fee ?? 0);
-      const paidAmount = Number(row.paid_amount ?? 0);
-      const due = Math.max(0, totalFee - paidAmount);
-      return {
-        id: row.id,
-        name: row.name || 'Unnamed',
-        phone: row.phone || '',
-        planLabel: row.plan || row.membership_plan || `${planMonths} Month${planMonths > 1 ? 's' : ''}`,
-        planMonths,
-        start_date: row.start_date || getTodayStr(),
-        expiry_date: expiry,
-        total_fee: totalFee,
-        paid_amount: paidAmount,
-        due,
-        note: row.note || ''
-      };
-    }
+    const setGreeting = () => {
+      const h = new Date().getHours();
+      document.getElementById('greetingText').textContent = `${h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'}, ${owner}`;
+    };
 
     async function fetchMembers() {
-      setSyncStatus('loading', 'Syncing...');
+      setSync('bg-amber-400', 'Syncing...');
       const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
-      if (error) {
-        setSyncStatus('err', 'Sync failed');
-        console.error(error);
-        return;
-      }
-      members = (data || []).map(normalizeMember);
-      setSyncStatus('ok', 'Live • Supabase synced');
-      renderAll();
-    }
-
-    function getFilteredMembers() {
-      return members.filter(m => {
-        const matchesSearch = !searchQuery ||
-          m.name.toLowerCase().includes(searchQuery) ||
-          m.phone.includes(searchQuery);
-        if (!matchesSearch) return false;
-        const d = daysUntil(m.expiry_date);
-        if (currentFilter === 'due') return m.due > 0;
-        if (currentFilter === 'expiring') return d >= 0 && d <= 7;
-        if (currentFilter === 'expired') return d < 0;
-        return true;
+      if (error) return setSync('bg-rose-500', 'Sync failed');
+      members = (data || []).map(r => {
+        const m = monthsOf(r.membership_plan);
+        const total = +r.total_fee || 0, paid = +r.paid_amount || 0;
+        return { ...r, planMonths: m, planLabel: r.membership_plan || `${m} Month${m > 1 ? 's' : ''}`, expiry_date: r.expiry_date || expiryOf(r.start_date, m), total_fee: total, paid_amount: paid, due: Math.max(0, total - paid) };
       });
+      setSync('bg-emerald-500', 'Live • Supabase synced');
+      render();
     }
 
-    function renderAll() {
-      const todayStr = getTodayStr();
-      const thisMonth = todayStr.slice(0, 7);
-
-      const collectedToday = members
-        .filter(m => (m.start_date || '').startsWith(todayStr))
-        .reduce((s, m) => s + m.paid_amount, 0);
-
-      const collectedMonth = members
-        .filter(m => (m.start_date || '').startsWith(thisMonth))
-        .reduce((s, m) => s + m.paid_amount, 0);
-
-      const totalDue = members.reduce((s, m) => s + m.due, 0);
-
-      document.getElementById('heroTodayCollected').textContent = formatINR(collectedToday);
-      document.getElementById('statMonth').textContent = formatINR(collectedMonth);
-      document.getElementById('statDue').textContent = formatINR(totalDue);
+    function render() {
+       const t = today(), ym = t.slice(0, 7);
+      const sum = fn => members.reduce((s, m) => s + fn(m), 0);
+      document.getElementById('heroTodayCollected').textContent = inr(sum(m => (m.start_date || '').startsWith(t) ? m.paid_amount : 0));
+      document.getElementById('statMonth').textContent = inr(sum(m => (m.start_date || '').startsWith(ym) ? m.paid_amount : 0));
+      document.getElementById('statDue').textContent = inr(sum(m => m.due));
       document.getElementById('statMembers').textContent = members.length;
-      document.getElementById('checkinCount').textContent = todayCheckins;
-      document.getElementById('checkinTabCount').textContent = `${todayCheckins} checked in today`;
+      document.getElementById('checkinCount').textContent = checkins;
+      document.getElementById('checkinTabCount').textContent = `${checkins} checked in today`;
       document.getElementById('membersCountBadge').textContent = `${members.length} total`;
 
-      const tasks = members.filter(m => m.due > 0 || daysUntil(m.expiry_date) <= 7);
+      const tasks = members.filter(m => m.due > 0 || daysLeft(m.expiry_date) <= 7);
       document.getElementById('allTasksBtn').textContent = `All tasks (${tasks.length})`;
-      const needsEl = document.getElementById('needsTodayList');
-      if (tasks.length === 0) {
-        needsEl.innerHTML = `<div class="bg-[#F5F6F8] rounded-2xl p-5 text-center text-xs text-[#8E939E]">All caught up! No pending dues or renewals today.</div>`;
-      } else {
-        needsEl.innerHTML = tasks.slice(0, 5).map(m => {
-          const d = daysUntil(m.expiry_date);
-          const badge = m.due > 0
-            ? `<span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Due ${formatINR(m.due)}</span>`
-            : d < 0
-              ? `<span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Expired</span>`
-              : `<span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">${d}d left</span>`;
-          return `
-            <div onclick='openEditModal(${m.id})' class="bg-white border border-slate-100 rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:border-royal/40 transition cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-              <div class="min-w-0">
-                <div class="font-semibold text-[14px] text-[#111318] truncate">${m.name}</div>
-                <div class="text-[12px] text-[#8E939E] mt-0.5">${m.planLabel} • ${m.phone}</div>
-              </div>
-              <div class="shrink-0">${badge}</div>
-            </div>
-          `;
-        }).join('');
-      }
+      document.getElementById('needsTodayList').innerHTML = tasks.length
+        ? tasks.slice(0, 5).map(m => {
+            const d = daysLeft(m.expiry_date);
+            const tag = m.due > 0 ? ['rose', `Due ${inr(m.due)}`] : d < 0 ? ['rose', 'Expired'] : ['amber', `${d}d left`];
+            return `<div onclick="openEditModal(${m.id})" class="bg-white border border-slate-100 rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+              <div class="min-w-0"><div class="font-semibold text-[14px] truncate">${m.name}</div><div class="text-[12px] text-[#8E939E]">${m.planLabel} • ${m.phone}</div></div>
+              <span class="text-[11px] font-bold text-${tag[0]}-600 bg-${tag[0]}-50 px-2.5 py-1 rounded-full shrink-0">${tag[1]}</span>
+            </div>`;
+          }).join('')
+        : `<div class="bg-[#F5F6F8] rounded-2xl p-5 text-center text-xs text-[#8E939E]">All caught up!</div>`;
 
-      const filtered = getFilteredMembers();
-      const fullEl = document.getElementById('fullMembersList');
-      if (filtered.length === 0) {
-        fullEl.innerHTML = `<div class="bg-[#F5F6F8] rounded-2xl p-8 text-center text-sm text-[#8E939E]">No members found. Tap <strong>+</strong> to add one.</div>`;
-      } else {
-        fullEl.innerHTML = filtered.map(m => {
-          const d = daysUntil(m.expiry_date);
-          const statusColor = d < 0 ? 'text-rose-600 bg-rose-50' : d <= 7 ? 'text-amber-700 bg-amber-50' : 'text-emerald-700 bg-emerald-50';
-          const statusText = d < 0 ? 'Expired' : d <= 7 ? `${d}d left` : 'Active';
-          return `
-            <div onclick='openEditModal(${m.id})' class="bg-white border border-slate-100 rounded-2xl p-4 hover:border-royal/40 transition cursor-pointer shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+      const list = members.filter(m => {
+        if (query && !m.name.toLowerCase().includes(query) && !String(m.phone).includes(query)) return false;
+        const d = daysLeft(m.expiry_date);
+        return filter === 'due' ? m.due > 0 : filter === 'expiring' ? d >= 0 && d <= 7 : filter === 'expired' ? d < 0 : true;
+      });
+      document.getElementById('fullMembersList').innerHTML = list.length
+        ? list.map(m => {
+            const d = daysLeft(m.expiry_date);
+            const [c, txt] = d < 0 ? ['rose', 'Expired'] : d <= 7 ? ['amber', `${d}d left`] : ['emerald', 'Active'];
+            return `<div onclick="openEditModal(${m.id})" class="bg-white border border-slate-100 rounded-2xl p-4 cursor-pointer">
               <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h4 class="font-bold text-[15px] text-[#111318] truncate">${m.name}</h4>
-                  <p class="text-[12px] text-[#8E939E] mt-0.5">${m.phone} • ${m.planLabel}</p>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${statusColor}">${statusText}</span>
+                <div class="min-w-0"><h4 class="font-bold text-[15px] truncate">${m.name}</h4><p class="text-[12px] text-[#8E939E]">${m.phone} • ${m.planLabel}</p></div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full text-${c}-700 bg-${c}-50">${txt}</span>
               </div>
-              <div class="flex items-center justify-between text-[12px] mt-3 pt-2.5 border-t border-slate-100">
+              <div class="flex justify-between text-[12px] mt-3 pt-2.5 border-t border-slate-100">
                 <span class="text-[#6B7280]">Start: ${m.start_date}</span>
-                <span class="${m.due > 0 ? 'text-rose-600 font-bold' : 'text-emerald-600 font-semibold'}">
-                  ${m.due > 0 ? 'Due ' + formatINR(m.due) : 'Paid'}
-                </span>
+                <span class="${m.due ? 'text-rose-600 font-bold' : 'text-emerald-600 font-semibold'}">${m.due ? 'Due ' + inr(m.due) : 'Paid'}</span>
               </div>
-            </div>
-          `;
-        }).join('');
-      }
+            </div>`;
+          }).join('')
+        : `<div class="bg-[#F5F6F8] rounded-2xl p-8 text-center text-sm text-[#8E939E]">No members found.</div>`;
 
-      const ciEl = document.getElementById('checkinMembersList');
-      const ciFiltered = members.filter(m => !searchQuery || m.name.toLowerCase().includes(searchQuery) || m.phone.includes(searchQuery));
-      if (ciFiltered.length === 0) {
-        ciEl.innerHTML = `<div class="bg-[#F5F6F8] rounded-2xl p-6 text-center text-xs text-[#8E939E]">No members to check in yet.</div>`;
-      } else {
-        ciEl.innerHTML = ciFiltered.map(m => {
-          const isIn = checkedInIds.includes(m.id);
-          return `
-            <div onclick="toggleMemberCheckin(${m.id})" class="bg-white border ${isIn ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-100'} rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
-              <div>
-                <div class="font-semibold text-[14px] text-[#111318]">${m.name}</div>
-                <div class="text-[12px] text-[#8E939E]">${m.planLabel}</div>
-              </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold ${isIn ? 'bg-emerald-500 text-white' : 'bg-[#F2F3F5] text-slate-700'}">
-                ${isIn ? 'Checked in' : 'Check in'}
-              </span>
-            </div>
-          `;
-        }).join('');
-      }
+      const ciList = members.filter(m => !query || m.name.toLowerCase().includes(query) || String(m.phone).includes(query));
+      document.getElementById('checkinMembersList').innerHTML = ciList.length
+        ? ciList.map(m => {
+            const active = checkedIds.includes(m.id);
+            return `<div onclick="toggleCheckin(${m.id})" class="bg-white border ${active ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-100'} rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
+              <div><div class="font-semibold text-[14px]">${m.name}</div><div class="text-[12px] text-[#8E939E]">${m.planLabel}</div></div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold ${active ? 'bg-emerald-500 text-white' : 'bg-[#F2F3F5] text-slate-700'}">${active ? 'Checked in' : 'Check in'}</span>
+            </div>`;
+          }).join('')
+        : `<div class="bg-[#F5F6F8] rounded-2xl p-6 text-center text-xs text-[#8E939E]">No members to check in yet.</div>`;
 
       lucide.createIcons();
     }
 
     function switchTab(tab) {
-      ['home', 'members', 'checkin'].forEach(t => {
-        document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('text-royal', active);
-        btn.classList.toggle('font-semibold', active);
-        btn.classList.toggle('text-[#8E939E]', !active);
-        btn.classList.toggle('font-medium', !active);
+      ['home', 'members', 'checkin'].forEach(t => document.getElementById('view' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.className = `nav-btn flex flex-col items-center gap-1 text-[11px] cursor-pointer px-4 py-1 rounded-xl ${on ? 'text-royal font-semibold' : 'text-[#8E939E] font-medium'}`;
       });
       lucide.createIcons();
     }
 
     function setMemberFilter(f) {
-      currentFilter = f;
-      document.querySelectorAll('.mf-pill').forEach(p => {
-        const active = p.dataset.mf === f;
-        p.className = 'mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ' +
-          (active ? 'bg-[#111318] text-white' : 'bg-[#F2F3F5] text-slate-600');
-      });
-      renderAll();
+      filter = f;
+      document.querySelectorAll('.mf-pill').forEach(p => p.className = `mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${p.dataset.mf === f ? 'bg-[#111318] text-white' : 'bg-[#F2F3F5] text-slate-600'}`);
+      render();
     }
 
-    function openMembersFiltered(f) {
-      setMemberFilter(f);
-      switchTab('members');
+    const openMembersFiltered = f => (setMemberFilter(f), switchTab('members'));
+    const saveCheckinState = () => {
+      localStorage.setItem('gf_ci_' + today(), checkins);
+      localStorage.setItem('gf_ids_' + today(), JSON.stringify(checkedIds));
+      render();
+    };
+    const quickIncrementCheckin = () => (checkins++, saveCheckinState());
+    function toggleCheckin(id) {
+      checkedIds = checkedIds.includes(id) ? (checkins = Math.max(0, checkins - 1), checkedIds.filter(x => x !== id)) : (checkins++, [...checkedIds, id]);
+      saveCheckinState();
     }
 
-    function quickIncrementCheckin() {
-      todayCheckins += 1;
-      localStorage.setItem('gymfit_checkins_' + getTodayStr(), todayCheckins);
-      renderAll();
+    function updatePreview() {
+      const due = Math.max(0, (+fTotalFee.value || 0) - (+fPaidAmount.value || 0));
+      previewExpiry.textContent = fStartDate.value ? expiryOf(fStartDate.value, fPlan.value) : '—';
+      previewDue.textContent = inr(due);
+      previewDue.className = `font-bold text-sm mt-0.5 block ${due ? 'text-rose-600' : 'text-emerald-600'}`;
     }
-
-    function toggleMemberCheckin(id) {
-      if (checkedInIds.includes(id)) {
-        checkedInIds = checkedInIds.filter(x => x !== id);
-        todayCheckins = Math.max(0, todayCheckins - 1);
-      } else {
-        checkedInIds.push(id);
-        todayCheckins += 1;
-      }
-      localStorage.setItem('gymfit_checkedin_ids_' + getTodayStr(), JSON.stringify(checkedInIds));
-      localStorage.setItem('gymfit_checkins_' + getTodayStr(), todayCheckins);
-      renderAll();
-    }
-
-    function updateModalPreview() {
-       start = document.constgetElementById('fStartDate').value;
-            const start = document.getElementById('fStartDate').value;
-      const membership_plan = document.getElementById('fPlan').value;
-      const total = Number(document.getElementById('fTotalFee').value || 0);
-      const paid = Number(document.getElementById('fPaidAmount').value || 0);
-      const due = Math.max(0, total - paid);
-      document.getElementById('previewExpiry').textContent = start ? calcExpiry(start, membership_plan) : '—';
-      
 
     function openAddModal() {
-      document.getElementById('modalTitle').textContent = 'Add Member';
-      document.getElementById('memberForm').reset();
-      document.getElementById('fId').value = '';
-      document.getElementById('fStartDate').value = getTodayStr();
-      document.getElementById('deleteBtnInModal').classList.add('hidden');
-      updateModalPreview();
-      document.getElementById('memberModal').classList.remove('hidden');
-      lucide.createIcons();
+      modalTitle.textContent = 'Add Member'; memberForm.reset(); fId.value = ''; fStartDate.value = today();
+      deleteBtnInModal.classList.add('hidden'); updatePreview(); memberModal.classList.remove('hidden'); lucide.createIcons();
     }
 
     function openEditModal(id) {
-      const m = members.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById('modalTitle').textContent = 'Edit Member';
-      document.getElementById('fId').value = m.id;
-      document.getElementById('fName').value = m.name;
-      document.getElementById('fPhone').value = m.phone;
-      document.getElementById('fStartDate').value = m.start_date;
-      document.getElementById('fPlan').value = String(m.planMonths);
-      document.getElementById('fTotalFee').value = m.total_fee || '';
-      document.getElementById('fPaidAmount').value = m.paid_amount || '';
-      document.getElementById('fNote').value = m.note || '';
-      document.getElementById('deleteBtnInModal').classList.remove('hidden');
-      updateModalPreview();
-      document.getElementById('memberModal').classList.remove('hidden');
-      lucide.createIcons();
+      const m = members.find(x => x.id === id); if (!m) return;
+      modalTitle.textContent = 'Edit Member'; fId.value = m.id; fName.value = m.name; fPhone.value = m.phone;
+      fStartDate.value = m.start_date; fPlan.value = String(m.planMonths); fTotalFee.value = m.total_fee || '';
+      fPaidAmount.value = m.paid_amount || ''; fNote.value = m.note || '';
+      deleteBtnInModal.classList.remove('hidden'); updatePreview(); memberModal.classList.remove('hidden'); lucide.createIcons();
     }
 
-    function closeMemberModal() {
-      document.getElementById('memberModal').classList.add('hidden');
-    }
+    const closeMemberModal = () => memberModal.classList.add('hidden');
+    const editOwnerName = () => (ownerNameInput.value = owner, ownerModal.classList.remove('hidden'));
+    const closeOwnerModal = () => ownerModal.classList.add('hidden');
+    const saveOwnerName = () => { if (ownerNameInput.value.trim()) { owner = ownerNameInput.value.trim(); localStorage.setItem('gf_owner', owner); setGreeting(); } closeOwnerModal(); };
+    const clearSearch = () => { query = ''; globalSearch.value = ''; clearSearchBtn.classList.add('hidden'); render(); };
 
-    document.getElementById('memberForm').addEventListener('submit', async (e) => {
+    memberForm.addEventListener('submit', async e => {
       e.preventDefault();
-      const btn = document.getElementById('saveMemberBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-
-      const id = document.getElementById('fId').value;
-      const name = document.getElementById('fName').value.trim();
-      const phone = document.getElementById('fPhone').value.trim();
-      const start_date = document.getElementById('fStartDate').value;
-      const planMonths = document.getElementById('fPlan').value;
-      const plan = `${planMonths} Month${planMonths > 1 ? 's' : ''}`;
-
-      const payload = { name, phone, plan, start_date };
-
-      let error;
-      if (id) {
-        ({ error } = await sb.from('members').update(payload).eq('id', id));
-      } else {
-        ({ error } = await sb.from('members').insert([payload]));
-      }
-
-      btn.disabled = false;
-      btn.textContent = 'Save Member';
-
-      if (error) {
-        alert('Error saving member: ' + error.message);
-        return;
-      }
-
-      closeMemberModal();
-      fetchMembers();
+      saveMemberBtn.disabled = true; saveMemberBtn.textContent = 'Saving...';
+      const membership_plan = `${fPlan.value} Month${fPlan.value > 1 ? 's' : ''}`;
+      const payload = { name: fName.value.trim(), phone: fPhone.value.trim(), membership_plan, start_date: fStartDate.value };
+      const { error } = fId.value ? await sb.from('members').update(payload).eq('id', fId.value) : await sb.from('members').insert([payload]);
+      saveMemberBtn.disabled = false; saveMemberBtn.textContent = 'Save Member';
+      if (error) return alert('Error: ' + error.message);
+      closeMemberModal(); fetchMembers();
     });
 
     async function deleteCurrentMember() {
-      const id = document.getElementById('fId').value;
-      if (!id || !confirm('Delete this member?')) return;
-      const { error } = await sb.from('members').delete().eq('id', id);
-      if (error) {
-        alert('Error deleting member: ' + error.message);
-        return;
-      }
-      closeMemberModal();
-      fetchMembers();
+      if (!fId.value || !confirm('Delete this member?')) return;
+      const { error } = await sb.from('members').delete().eq('id', fId.value);
+      if (error) return alert('Error: ' + error.message);
+      closeMemberModal(); fetchMembers();
     }
 
-    function editOwnerName() {
-      document.getElementById('ownerNameInput').value = ownerName;
-      document.getElementById('ownerModal').classList.remove('hidden');
-    }
+    globalSearch.addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); clearSearchBtn.classList.toggle('hidden', !query); render(); });
+    [fStartDate, fPlan, fTotalFee, fPaidAmount].forEach(el => el.addEventListener('input', updatePreview));
 
-    function closeOwnerModal() {
-      document.getElementById('ownerModal').classList.add('hidden');
-    }
-
-    function saveOwnerName() {
-      const val = document.getElementById('ownerNameInput').value.trim();
-      if (val) {
-        ownerName = val;
-        localStorage.setItem('gymfit_owner_name', val);
-        setGreeting();
-      }
-      closeOwnerModal();
-    }
-
-    document.getElementById('globalSearch').addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
-      renderAll();
-    });
-
-    function clearSearch() {
-      searchQuery = '';
-      document.getElementById('globalSearch').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderAll();
-    }
-
-    ['fStartDate', 'fPlan', 'fTotalFee', 'fPaidAmount'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateModalPreview);
-      document.getElementById(id).addEventListener('change', updateModalPreview);
-    });
-
-    setGreeting();
-    lucide.createIcons();
-    fetchMembers();
+    setGreeting(); lucide.createIcons(); fetchMembers();
   </script>
 </body>
 </html>
