@@ -578,7 +578,7 @@
 
     function updateModalPreview() {
       const start = document.getElementById('fStartDate').value;
-      const plan = document.getElementById('fPlan').value;
+      const membership_plan = document.getElementById('fPlan').value;
       const total = Number(document.getElementById('fTotalFee').value || 0);
       const paid = Number(document.getElementById('fPaidAmount').value || 0);
       const due = Math.max(0, total - paid);
