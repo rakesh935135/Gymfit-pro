@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GymFit Pro — Minimal Gym Dashboard</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Supabase JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
@@ -51,10 +47,8 @@
 </head>
 <body class="min-h-screen flex justify-center sm:py-6">
 
-  <!-- App Shell: Full-width on mobile, native app frame on desktop -->
   <div class="w-full max-w-md bg-white sm:rounded-[36px] sm:shadow-[0_24px_60px_-15px_rgba(15,23,42,0.18)] sm:border sm:border-slate-200/80 min-h-screen sm:min-h-[820px] flex flex-col relative overflow-hidden">
 
-    <!-- Sticky Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-5 pt-5 pb-3">
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
@@ -78,7 +72,6 @@
         </div>
       </div>
 
-      <!-- Pill Search Bar -->
       <div class="mt-3.5 relative">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input
@@ -93,20 +86,16 @@
       </div>
     </header>
 
-    <!-- Main Scrollable Viewport -->
     <main class="flex-1 overflow-y-auto no-scrollbar px-5 pb-24">
 
-      <!-- ==================== TAB 1: HOME ==================== -->
       <section id="viewHome" class="space-y-6 animate-fade-in">
 
-        <!-- Hero Revenue Section -->
         <div class="pt-3">
           <div id="heroTodayCollected" class="font-display text-[44px] font-extrabold tracking-tight text-[#111318] leading-none tabular-nums">
             ₹0
           </div>
           <p class="text-[14px] text-[#6B7280] mt-1.5 font-medium">collected today</p>
 
-          <!-- 3-Column Minimal Stat Row -->
           <div class="grid grid-cols-3 gap-3 mt-6">
             <button onclick="openMembersFiltered('all')" class="text-left group cursor-pointer">
               <div id="statMonth" class="font-display text-[17px] font-bold text-[#111318] tabular-nums group-hover:text-royal transition">₹0</div>
@@ -123,7 +112,6 @@
           </div>
         </div>
 
-        <!-- Check-ins Card -->
         <div class="bg-[#F5F6F8] rounded-[26px] p-5 border border-slate-100">
           <div class="flex items-start justify-between">
             <div>
@@ -140,7 +128,6 @@
             </div>
           </div>
 
-          <!-- Capsule Bar Chart -->
           <div class="mt-5">
             <div class="flex items-end justify-between gap-1.5 h-14">
               <div class="flex-1 flex items-end gap-1.5 h-full">
@@ -185,7 +172,6 @@
           </div>
         </div>
 
-        <!-- Needs you today -->
         <div>
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-[16px] font-bold text-[#111318]">Needs you today</h2>
@@ -198,14 +184,12 @@
 
       </section>
 
-      <!-- ==================== TAB 2: MEMBERS ==================== -->
       <section id="viewMembers" class="hidden space-y-4 pt-2 animate-fade-in">
         <div class="flex items-center justify-between">
           <h2 class="font-display text-[20px] font-bold text-[#111318]">Members</h2>
           <span id="membersCountBadge" class="text-xs font-semibold bg-[#F2F3F5] text-slate-600 px-2.5 py-1 rounded-full">0 total</span>
         </div>
 
-        <!-- Filter Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <button onclick="setMemberFilter('all')" data-mf="all" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#111318] text-white">All</button>
           <button onclick="setMemberFilter('due')" data-mf="due" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#F2F3F5] text-slate-600">Dues</button>
@@ -213,11 +197,9 @@
           <button onclick="setMemberFilter('expired')" data-mf="expired" class="mf-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[#F2F3F5] text-slate-600">Expired</button>
         </div>
 
-        <!-- Full Member List -->
         <div id="fullMembersList" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== TAB 3: CHECK-IN ==================== -->
       <section id="viewCheckin" class="hidden space-y-5 pt-2 animate-fade-in">
         <div class="bg-[#F5F6F8] rounded-[24px] p-5 text-center border border-slate-100">
           <div class="w-12 h-12 mx-auto rounded-2xl bg-royal text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(29,92,255,0.45)]">
@@ -236,7 +218,6 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar -->
     <nav class="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-100 px-6 py-2.5 flex items-center justify-around">
       <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 text-royal font-semibold text-[11px] cursor-pointer px-4 py-1 rounded-xl transition">
         <i data-lucide="home" class="w-5 h-5"></i>
@@ -252,7 +233,6 @@
       </button>
     </nav>
 
-    <!-- Add / Edit / Renew Bottom-Sheet Modal -->
     <div id="memberModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/45 backdrop-blur-[2px]">
       <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-[28px] shadow-2xl overflow-hidden animate-slide-up max-h-[90vh] flex flex-col">
         <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between">
@@ -310,7 +290,6 @@
             <input id="fNote" type="text" placeholder="e.g. Has an offer waiting" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-transparent text-sm focus:bg-white focus:border-royal focus:outline-none transition" />
           </div>
 
-          <!-- Live Preview -->
           <div class="bg-[#F5F6F8] rounded-2xl p-3.5 flex items-center justify-between text-xs">
             <div>
               <span class="text-[#8E939E] block">Expiry Date</span>
@@ -334,7 +313,6 @@
       </div>
     </div>
 
-    <!-- Owner Name Modal -->
     <div id="ownerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]">
       <div class="bg-white w-full max-w-xs rounded-[24px] p-5 shadow-2xl animate-slide-up">
         <h3 class="font-display text-[17px] font-bold text-[#111318]">Owner Name</h3>
@@ -349,7 +327,6 @@
 
   </div>
 
-  <!-- Supabase & App Logic -->
   <script>
     const supabaseUrl = 'https://jrvdhmnuwcmvwnwqbqie.supabase.co';
     const supabaseKey = 'sb_publishable_i1mLvTh1tJG-H14mZWjP2w_sahflpaz';
@@ -404,7 +381,7 @@
     }
 
     function normalizeMember(row) {
-      const planMonths = parsePlanMonths(row.membership_plan || row.plan);
+      const planMonths = parsePlanMonths(row.plan || row.membership_plan);
       const expiry = row.expiry_date || calcExpiry(row.start_date, planMonths);
       const totalFee = Number(row.total_fee ?? 0);
       const paidAmount = Number(row.paid_amount ?? 0);
@@ -413,7 +390,7 @@
         id: row.id,
         name: row.name || 'Unnamed',
         phone: row.phone || '',
-        planLabel: row.membership_plan || row.plan || `${planMonths} Month${planMonths > 1 ? 's' : ''}`,
+        planLabel: row.plan || row.membership_plan || `${planMonths} Month${planMonths > 1 ? 's' : ''}`,
         planMonths,
         start_date: row.start_date || getTodayStr(),
         expiry_date: expiry,
@@ -473,7 +450,6 @@
       document.getElementById('checkinTabCount').textContent = `${todayCheckins} checked in today`;
       document.getElementById('membersCountBadge').textContent = `${members.length} total`;
 
-      // Needs you today (dues + expiring within 7 days + expired)
       const tasks = members.filter(m => m.due > 0 || daysUntil(m.expiry_date) <= 7);
       document.getElementById('allTasksBtn').textContent = `All tasks (${tasks.length})`;
       const needsEl = document.getElementById('needsTodayList');
@@ -499,7 +475,6 @@
         }).join('');
       }
 
-      // Full members list
       const filtered = getFilteredMembers();
       const fullEl = document.getElementById('fullMembersList');
       if (filtered.length === 0) {
@@ -529,7 +504,6 @@
         }).join('');
       }
 
-      // Check-in list
       const ciEl = document.getElementById('checkinMembersList');
       const ciFiltered = members.filter(m => !searchQuery || m.name.toLowerCase().includes(searchQuery) || m.phone.includes(searchQuery));
       if (ciFiltered.length === 0) {
@@ -658,9 +632,9 @@
       const phone = document.getElementById('fPhone').value.trim();
       const start_date = document.getElementById('fStartDate').value;
       const planMonths = document.getElementById('fPlan').value;
-      const membership_plan = `${planMonths} Month${planMonths > 1 ? 's' : ''}`;
+      const plan = `${planMonths} Month${planMonths > 1 ? 's' : ''}`;
 
-      const payload = { name, phone, membership_plan, start_date };
+      const payload = { name, phone, plan, start_date };
 
       let error;
       if (id) {
