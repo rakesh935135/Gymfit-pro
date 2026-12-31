@@ -577,16 +577,14 @@
     }
 
     function updateModalPreview() {
-      const start = document.getElementById('fStartDate').value;
+       start = document.constgetElementById('fStartDate').value;
+            const start = document.getElementById('fStartDate').value;
       const membership_plan = document.getElementById('fPlan').value;
       const total = Number(document.getElementById('fTotalFee').value || 0);
       const paid = Number(document.getElementById('fPaidAmount').value || 0);
       const due = Math.max(0, total - paid);
-      document.getElementById('previewExpiry').textContent = start ? calcExpiry(start, plan) : '—';
-      const dueEl = document.getElementById('previewDue');
-      dueEl.textContent = formatINR(due);
-      dueEl.className = 'font-bold text-sm mt-0.5 block ' + (due > 0 ? 'text-rose-600' : 'text-emerald-600');
-    }
+      document.getElementById('previewExpiry').textContent = start ? calcExpiry(start, membership_plan) : '—';
+      
 
     function openAddModal() {
       document.getElementById('modalTitle').textContent = 'Add Member';
