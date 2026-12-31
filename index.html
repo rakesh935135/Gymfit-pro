@@ -403,13 +403,15 @@
     memberForm.addEventListener('submit', async e => {
       e.preventDefault();
       saveMemberBtn.disabled = true; saveMemberBtn.textContent = 'Saving...';
-             const membership_plan = `${fPlan.value} Month${fPlan.value > 1 ? 's' : ''}`;
+                   const months = Number(fPlan.value) || 1;
+      const membership_plan = `${months} Month${months > 1 ? 's' : ''}`;
       const total_fee = Number(fTotalFee.value) || 0;
       const paid_amount = Number(fPaidAmount.value) || 0;
-      const expiry_date = expiryOf(fStartDate.value, fPlan.value) || null;
+      const expiry_date = expiryOf(fStartDate.value, months) || null;
       const payload = {
         name: fName.value.trim(),
         phone: fPhone.value.trim(),
+        months,
         membership_plan,
         start_date: fStartDate.value,
         expiry_date,
@@ -417,6 +419,7 @@
         paid_amount,
         note: fNote.value.trim() || null
       };
+      
       
       const { error } = fId.value ? await sb.from('members').update(payload).eq('id', fId.value) : await sb.from('members').insert([payload]);
       saveMemberBtn.disabled = false; saveMemberBtn.textContent = 'Save Member';
